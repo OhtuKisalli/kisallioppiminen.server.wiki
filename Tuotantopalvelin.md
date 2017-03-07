@@ -163,3 +163,46 @@ docker-compose -f docker-compose.yml -f docker-compose.production.yml up -d
   * Luetaan ensin yleiset asetukset, sitten ympäristökohtaiset &rarr; järjestys komennossa
   * `-d` käynnistää sovelluksen "hiljaisesti", jolloin nykyinen terminaali-ikkuna jää käyttöösi
 
+## Tuotantoasetuksia
+
+`config/secrets.yml` ja `config/initializers/devise.rb` käyttävät Railsin secret_key_basea:
+
+```
+#config/secrets.yml
+...
+# Do not keep production secrets in the repository,
+# instead read values from the environment.
+production:
+  secret_key_base: <%= ENV["SECRET_KEY_BASE"] %>
+```
+
+```
+#config/initializers/devise.rb
+...
+# The secret key used by Devise. Devise uses this key to generate
+# random tokens. Changing this key will render invalid all existing
+# confirmation, reset password and unlock tokens in the database.
+# Devise will use the `secret_key_base` as its `secret_key`
+# by default. You can change it below and use your own secret key.
+config.secret_key = '<% ENV["SECRET_KEY_BASE"] &>'
+...
+```
+
+Secret_key_base on asetettu projektin juuressa tiedostossa `.env.production`
+```
+SECRET_KEY_BASE='508...'
+```
+
+Docker-compose osaa lukea env-variablet tästä tiedostosta .yml-configuraation avulla:
+```
+#docker-compose.production.yml
+version: '2'
+services:
+  web:
+    build: .
+    command: bundle exec rails s -e production -p 3000 -b '0.0.0.0'
+    ports:
+      - "2000:3000"
+    env_file:
+      - .env.production
+```
