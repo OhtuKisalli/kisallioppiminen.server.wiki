@@ -193,6 +193,8 @@ Secret_key_base on asetettu projektin juuressa tiedostossa `.env.production`
 SECRET_KEY_BASE='508...'
 ```
 
+Jos secret_key_basea ei ole asetettu, tulee virheilmoitus, kun yrittää käynnistää containerit. Virheilmoitus on pitkä, mutta asia löytyy scrollailemalla. Virheilmoituksessa on myös suoraan annettu secret_key_base jonka voi copypastettaa `.env.production` tiedostoon.
+
 Docker-compose osaa lukea env-variablet tästä tiedostosta .yml-configuraation avulla:
 ```
 #docker-compose.production.yml
