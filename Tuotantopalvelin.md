@@ -71,7 +71,7 @@ kisallioppiminenserver_db_1    docker-entrypoint.sh postgres    Up      0.0.0.0:
 kisallioppiminenserver_web_1   bundle exec rails s -e pro ...   Up      0.0.0.0:2000->3000/tcp
 ```
 
-###Containerin sisään
+### Containerin sisään
 
 Containerit
 * `kisallioppiminenserver_db_1` container sisältää sovelluksemme tietokannan (postgresql)  
@@ -114,7 +114,7 @@ root@f6b3e22bff72:/kisalliserver#
 
 ..containerin sisällä on siis samat tiedostot kuin palvelimella sovelluksen juuressa. Containerin linux-asennus on minimaalinen - esimerkiksi nano-editoria ei oletuksena ole vaan joudut hakemaan sen, jos haluat muokata tiedostoja. `apt-get nano`
 
-###Rails-konsoli
+### Rails-konsoli
 
 Koska olemme kyseessä on rails-sovellus, haluamme avata rails-komentorivin. **Huomaa, että on erittäin tärkeä määrittää minkä rails-ympäristön konsolin haluat avata!**
 ```
@@ -145,14 +145,14 @@ irb(main):004:0>
 
 Toimii! Poistu rails-konsolista komennolla `exit`. Päädyt takaisin containerin komentoriville. Poistu takaisin palvelimen komentoriville komennolla `exit`.
 
-###Lisää Docker komentoja
+### Lisää Docker komentoja
 
 * `docker-compose down`: pysäyttää ja poistaa containerit
 * `docker-compose build`: buildaa sovellus lähdekoodista. Erityisen tärkeä, kun konfiguraatiohin on tehty muutoksia. 
 * `docker-compose up`: käynnistää containerit jotka määritelty `docker-compose.yml` tiedostossa
 * **TÄRKEÄÄ**: sovelluksellemme on määritelty useita ympäristöjä (development / staging / production)
   * Ympäristöt on määritelty `docker-compose.yml` tiedostoa tarkentavissa ympäristökohtaisissa konfiguraatio-tiedostoissa
-  * Käynnistä sovellus tuotanto asetuksissa seuraavasti
+  * Käynnistä sovellus tuotantoasetuksissa seuraavasti
 
 ```
 docker-compose -f docker-compose.yml -f docker-compose.production.yml up -d
