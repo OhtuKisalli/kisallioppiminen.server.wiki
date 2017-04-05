@@ -18,3 +18,8 @@ COMMIT
 
 Then restart ufw.
 ```
+
+Restarting:
+* `sudo ufw disable`
+* `sudo reboot`
+* `sudo ufw enable`
