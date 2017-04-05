@@ -3,11 +3,6 @@ Port forwarding:
 http://serverfault.com/questions/238563/can-i-use-ufw-to-setup-a-port-forward
 
 ```
- 33
-down vote
-accepted
-	
-
 To have a concrete example, let's say you want to forward requests going to 80 to a server listening on port 8080.
 
 Note that you will need to make sure port 8080 is allowed, otherwise ufw will block the requests that are redirected to 8080.
