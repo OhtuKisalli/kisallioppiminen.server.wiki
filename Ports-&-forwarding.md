@@ -32,6 +32,6 @@ Then restart ufw.
 
 Restarting:
 * `sudo ufw disable`
-* `sudo reboot`
+* `sudo ufw reload`
 * `sudo ufw enable`
 
