@@ -35,3 +35,7 @@ Restarting:
 * `sudo ufw reload`
 * `sudo ufw enable`
 
+Some ip-tables commands:
+```
+sudo iptables -L  -t nat -n
+```
