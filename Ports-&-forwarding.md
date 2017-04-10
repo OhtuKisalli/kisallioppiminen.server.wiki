@@ -1,4 +1,15 @@
-Port forwarding:
+## Managing ports on ubuntu
+
+You need [ufw](https://help.ubuntu.com/lts/serverguide/firewall.html)
+  * `sudo ufw enable`
+
+You must allow connections to your host ubuntus port `2000`/`4444`/...
+  * `sudo ufw allow 2000/tcp`
+
+Check open ports
+  * `sudo ufw status`
+
+## Port forwarding:
 
 http://serverfault.com/questions/238563/can-i-use-ufw-to-setup-a-port-forward
 
@@ -23,3 +34,4 @@ Restarting:
 * `sudo ufw disable`
 * `sudo reboot`
 * `sudo ufw enable`
+
