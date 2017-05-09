@@ -67,3 +67,7 @@ lrwxrwxrwx 1 root root   34 Apr  5 15:28 kisalli -> /etc/nginx/sites-available/k
 ```
 
 ### Nginx uudelleen käynnistys
+
+```
+sudo service nginx restart
+```
